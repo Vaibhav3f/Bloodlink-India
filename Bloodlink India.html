@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink India - Always Blood Available</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .hero {
+            background-color: #dc3545;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .btn {
+            background-color: white;
+            color: #dc3545;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        .stats {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+        }
+
+        .stats .col {
+            display: inline-block;
+            width: 30%;
+            margin: 10px;
+        }
+
+        .solutions {
+            background-color: #f8f9fa;
+            padding: 40px;
+        }
+
+        .solutions ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form input,
+        .form select,
+        .form button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        .map {
+            height: 400px;
+            background-color: #eee;
+            text-align: center;
+            line-height: 400px;
+        }
+
+        
+        .footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .stats .col {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div>BloodLink India</div>
+        <div>
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('about')">About</a>
+            <a href="#" onclick="showSection('donor')">Become a Donor</a>
+            <a href="#" onclick="showSection('request')">Request Blood</a>
+            <a href="#" onclick="showSection('locator')">Find Blood Banks</a>
+            <a href="#" onclick="showSection('awareness')">Awareness</a>
+            <a href="#" onclick="showSection('contact')">Contact</a>
+        </div>
+    </nav>
+
+
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Welcome to BloodLink India</h1>
+            <p>Solutions to Blood Deficiency: Connecting Donors and Patients for a Blood-Sufficient India</p>
+            <p>India faces a shortage of 1.5 million blood units annually. Join us to ensure blood is always available!
+            </p>
+            <button class="btn" onclick="showSection('donor')">Become a Donor</button>
+            <button class="btn" onclick="showSection('request')">Request Blood</button>
+        </div>
+        <div class="stats">
+            <div class="col">
+                <h2>10,000+</h2>
+                <p>Registered Donors</p>
+            </div>
+            <div class="col">
+                <h2>500+</h2>
+                <p>Blood Banks Connected</p>
+            </div>
+            <div class="col">
+                <h2>24/7</h2>
+                <p>Availability Assurance</p>
+            </div>
+        </div>
+        <div class="solutions">
+            <h2>Our Solutions to Blood Deficiency</h2>
+            <ul>
+                <li><strong>Awareness Campaigns:</strong> Educate on voluntary donation to increase supply.</li>
+                <li><strong>Smart Matching:</strong> AI connects donors to urgent needs in real-time.</li>
+                <li><strong>Inventory Tracking:</strong> Prevent wastage with digital blood bank management.</li>
+                <li><strong>Community Drives:</strong> Organize events in high-need areas like rural India.</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <section id="about" class="section">
+        <h1>About Us</h1>
+        <p>Mission: Bridging the gap in India's blood supply through technology and community. We partner with 1,000+
+            blood banks, use AI for matching, and run educational campaigns to boost voluntary donors.</p>
+    </section>
+
+
+    <section id="donor" class="section">
+        <h1>Become a Donor</h1>
+        <form class="form" onsubmit="submitDonorForm(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="number" placeholder="Age" required>
+            <select required>
+                <option>Blood Type</option>
+                <option>A+</option>
+                <option>B+</option>
+                <option>O+</option>
+                <option>AB+</option>
+                <option>A-</option>
+                <option>B-</option>
+                <option>O-</option>
+                <option>AB-</option>
+            </select>
+            <input type="text" placeholder="Location" required>
+            <input type="email" placeholder="Email" required>
+            <input type="tel" placeholder="Phone" required>
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </section>
+
+
+    <section id="request" class="section">
+        <h1>Request Blood</h1>
+        <form class="form" onsubmit="submitRequestForm(event)">
+            <input type="text" placeholder="Patient Name" required>
+            <select required>
+                <option>Blood Type Needed</option>
+                <option>A+</option>
+                <option>B+</option>
+                <option>O+</option>
+                <option>AB+</option>
+                <option>A-</option>
+                <option>B-</option>
+                <option>O-</option>
+                <option>AB-</option>
+            </select>
+            <input type="text" placeholder="Hospital" required>
+            <input type="text" placeholder="Urgency Level" required>
+            <input type="email" placeholder="Contact Email" required>
+            <input type="tel" placeholder="Contact Phone" required>
+            <button type="submit" class="btn">Submit Request</button>
+        </form>
+    </section>
+
+
+    <section id="locator" class="section">
+        <h1>Find Blood Banks</h1>
+        <input type="text" placeholder="Search by City/State" style="width: 100%; padding: 10px; margin: 10px 0;">
+        <div class="map">Interactive Map Placeholder (Integrate Google Maps API here)</div>
+        <p>Verified blood banks across India with real-time availability.</p>
+    </section>
+
+
+    <section id="awareness" class="section">
+        <h1>Awareness & Education</h1>
+        <h3>Myths About Blood Donation</h3>
+        <ul>
+            <li>Donating blood weakens you – False, your body replenishes quickly.</li>
+            <li>Only certain blood types are needed – All types are essential.</li>
+        </ul>
+        <h3>India's Blood Crisis Facts</h3>
+        <p>40% of blood expires unused due to poor storage. Voluntary donations can solve this.</p>
+    </section>
+
+
+    <section id="contact" class="section">
+        <h1>Contact & Support</h1>
+        <p>Helpline: 1800-XXX-XXXX | Email: support@bloodlinkindia.com</p>
+        <form class="form" onsubmit="submitContactForm(event)">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" rows="5" style="width: 100%; padding: 10px;" required></textarea>
+            <button type="submit" class="btn">Send</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2023 BloodLink India. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function submitDonorForm(event) {
+            event.preventDefault();
+            alert('Donor registered! We\'ll notify you for drives.');
+
+        }
+
+        function submitRequestForm(event) {
+            event.preventDefault();
+            alert('Request submitted! Matching donors now.');
+
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            alert('Message sent! Thank you.');
+
+        }
+    </script>
+</body>
+
+</html>
